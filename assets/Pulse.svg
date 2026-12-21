@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-16 -16 160 160" fill="none" stroke-linecap="round">
+  <rect x="1" y="1" width="126" height="126" rx="30" fill="#101932" stroke="#42495d"/>
+  <g stroke="#98bcff" stroke-width="5">
+    <path transform="rotate(0 64 64)" d="M64 19v9"/>
+    <path transform="rotate(12.8571 64 64)" d="M64 19v12"/>
+    <path transform="rotate(25.7143 64 64)" d="M64 19v16"/>
+    <path transform="rotate(38.5714 64 64)" d="M64 19v10"/>
+    <path transform="rotate(51.4286 64 64)" d="M64 19v7"/>
+    <path transform="rotate(64.2857 64 64)" d="M64 19v9"/>
+    <path transform="rotate(77.1429 64 64)" d="M64 19v13"/>
+    <path transform="rotate(90 64 64)" d="M64 19v9"/>
+    <path transform="rotate(102.8571 64 64)" d="M64 19v12"/>
+    <path transform="rotate(115.7143 64 64)" d="M64 19v16"/>
+    <path transform="rotate(128.5714 64 64)" d="M64 19v10"/>
+    <path transform="rotate(141.4286 64 64)" d="M64 19v7"/>
+    <path transform="rotate(154.2857 64 64)" d="M64 19v9"/>
+    <path transform="rotate(167.1429 64 64)" d="M64 19v13"/>
+    <path transform="rotate(180 64 64)" d="M64 19v9"/>
+    <path transform="rotate(192.8571 64 64)" d="M64 19v12"/>
+    <path transform="rotate(205.7143 64 64)" d="M64 19v16"/>
+    <path transform="rotate(218.5714 64 64)" d="M64 19v10"/>
+    <path transform="rotate(231.4286 64 64)" d="M64 19v7"/>
+    <path transform="rotate(244.2857 64 64)" d="M64 19v9"/>
+    <path transform="rotate(257.1429 64 64)" d="M64 19v13"/>
+    <path transform="rotate(270 64 64)" d="M64 19v9"/>
+    <path transform="rotate(282.8571 64 64)" d="M64 19v12"/>
+    <path transform="rotate(295.7143 64 64)" d="M64 19v16"/>
+    <path transform="rotate(308.5714 64 64)" d="M64 19v10"/>
+    <path transform="rotate(321.4286 64 64)" d="M64 19v7"/>
+    <path transform="rotate(334.2857 64 64)" d="M64 19v9"/>
+    <path transform="rotate(347.1429 64 64)" d="M64 19v13"/>
+  </g>
+  <path stroke="white" stroke-width="7" d="M51 58v12m13-22v32m13-26v20"/>
+</svg>

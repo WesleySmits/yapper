@@ -1,0 +1,319 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "done_low_without_action",
+  "description": "Finished + fresh low card + no open PR/question/answer-wait/action sinks to band 7 (tier other), even when failed earlier or in focus; empty-action phrases count as no action.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": [
+    {
+      "thread_id": "dl-completed",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread dl-completed",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T10:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "dl-idle-focus",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread dl-idle-focus",
+      "status": "idle",
+      "updated_at": "2026-12-17T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T11:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "dl-old-failed-run",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread dl-old-failed-run",
+      "status": "completed",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": "failed",
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T12:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "dl-geen-actie",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread dl-geen-actie",
+      "status": "completed",
+      "updated_at": "2026-12-17T13:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "Geen actie nodig.",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T13:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "dl-none-upper",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread dl-none-upper",
+      "status": "completed",
+      "updated_at": "2026-12-17T14:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "  NONE  ",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T14:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "dl-dash",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread dl-dash",
+      "status": "completed",
+      "updated_at": "2026-12-17T09:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "-",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T09:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "dl-ready-flag",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread dl-ready-flag",
+      "status": "completed",
+      "updated_at": "2026-12-17T08:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": true,
+        "summarized_updated_at": "2026-12-17T08:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "dl-closed-pr",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread dl-closed-pr",
+      "status": "completed",
+      "updated_at": "2026-12-17T07:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 51,
+          "state": "merged",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T07:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "not-dl-real-action",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread not-dl-real-action",
+      "status": "completed",
+      "updated_at": "2026-12-17T15:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "Archive the folder",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T15:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "not-dl-open-pr",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread not-dl-open-pr",
+      "status": "completed",
+      "updated_at": "2026-12-17T16:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 52,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T16:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "not-dl-question",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread not-dl-question",
+      "status": "idle",
+      "updated_at": "2026-12-17T17:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": "Anything else?",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T17:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "not-dl-answer-wait",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread not-dl-answer-wait",
+      "status": "idle",
+      "updated_at": "2026-12-17T18:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": true,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T18:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "not-dl-running",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread not-dl-running",
+      "status": "running",
+      "updated_at": "2026-12-17T19:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T19:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "not-dl-medium",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread not-dl-medium",
+      "status": "completed",
+      "updated_at": "2026-12-17T20:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T20:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "not-dl-unscored",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread not-dl-unscored",
+      "status": "completed",
+      "updated_at": "2026-12-17T21:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "fewer_than_five",
+  "description": "Three threads: top five holds all three.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": [
+    {
+      "thread_id": "few-a",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread few-a",
+      "status": "idle",
+      "updated_at": "2026-12-17T08:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "few-b",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread few-b",
+      "status": "running",
+      "updated_at": "2026-12-17T09:00:00Z",
+      "waiting_for_input": true,
+      "pending_question": "Which colour scheme?",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "few-c",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread few-c",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    }
+  ]
+}

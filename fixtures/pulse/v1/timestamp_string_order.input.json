@@ -1,0 +1,103 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "timestamp_string_order",
+  "description": "updated_at is compared as a raw string (byte order, newest = greatest), never parsed: mixed formats order lexicographically.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": [
+    {
+      "thread_id": "ts-z",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread ts-z",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "ts-millis",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread ts-millis",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00.500Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "ts-offset-plus1",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread ts-offset-plus1",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00+01:00",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "ts-offset-minus5",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread ts-offset-minus5",
+      "status": "running",
+      "updated_at": "2026-12-17T09:30:00-05:00",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "ts-space-sep",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread ts-space-sep",
+      "status": "running",
+      "updated_at": "2026-12-17 23:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "ts-empty",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread ts-empty",
+      "status": "running",
+      "updated_at": "",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "ts-earlier-day",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread ts-earlier-day",
+      "status": "running",
+      "updated_at": "2026-12-16T23:59:59Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    }
+  ]
+}

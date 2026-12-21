@@ -1,0 +1,109 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "fewer_than_five",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "top_n": 5,
+  "order": [
+    "few-b",
+    "few-a",
+    "few-c"
+  ],
+  "top_five": [
+    "few-b",
+    "few-a",
+    "few-c"
+  ],
+  "threads": [
+    {
+      "position": 1,
+      "thread_id": "few-b",
+      "band": 1,
+      "band_slug": "urgent_or_live_input",
+      "tier": 1,
+      "tier_slug": "waiting",
+      "in_top_five": true,
+      "signals": {
+        "urgency_rank": 1,
+        "is_focus_project": false,
+        "has_action_for_owner": false,
+        "updated_at": "2026-12-17T09:00:00Z",
+        "card_fresh": false,
+        "effective_urgency": null,
+        "has_live_input_request": true,
+        "card_waiting_for_answer": false,
+        "card_ready_for_review_or_settle": false,
+        "is_waiting_category": true,
+        "is_blocked_or_broken": false,
+        "is_review_category": false,
+        "is_ready_for_review_or_merge": false,
+        "is_low_done_without_action": false,
+        "is_finished_status": false,
+        "is_active_status": true,
+        "has_open_pr": false,
+        "has_failing_pr_checks": false
+      }
+    },
+    {
+      "position": 2,
+      "thread_id": "few-a",
+      "band": 6,
+      "band_slug": "other_open",
+      "tier": 5,
+      "tier_slug": "other",
+      "in_top_five": true,
+      "signals": {
+        "urgency_rank": 1,
+        "is_focus_project": true,
+        "has_action_for_owner": false,
+        "updated_at": "2026-12-17T08:00:00Z",
+        "card_fresh": false,
+        "effective_urgency": null,
+        "has_live_input_request": false,
+        "card_waiting_for_answer": false,
+        "card_ready_for_review_or_settle": false,
+        "is_waiting_category": false,
+        "is_blocked_or_broken": false,
+        "is_review_category": false,
+        "is_ready_for_review_or_merge": false,
+        "is_low_done_without_action": false,
+        "is_finished_status": true,
+        "is_active_status": false,
+        "has_open_pr": false,
+        "has_failing_pr_checks": false
+      }
+    },
+    {
+      "position": 3,
+      "thread_id": "few-c",
+      "band": 6,
+      "band_slug": "other_open",
+      "tier": 5,
+      "tier_slug": "other",
+      "in_top_five": true,
+      "signals": {
+        "urgency_rank": 1,
+        "is_focus_project": false,
+        "has_action_for_owner": false,
+        "updated_at": "2026-12-17T10:00:00Z",
+        "card_fresh": false,
+        "effective_urgency": null,
+        "has_live_input_request": false,
+        "card_waiting_for_answer": false,
+        "card_ready_for_review_or_settle": false,
+        "is_waiting_category": false,
+        "is_blocked_or_broken": false,
+        "is_review_category": false,
+        "is_ready_for_review_or_merge": false,
+        "is_low_done_without_action": false,
+        "is_finished_status": false,
+        "is_active_status": true,
+        "has_open_pr": false,
+        "has_failing_pr_checks": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "t3voice-t3"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+t3voice-core.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+reqwest = { version = "0.12", default-features = false }
+sha2 = "0.10"
+url = "2"
+getrandom = "0.3"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

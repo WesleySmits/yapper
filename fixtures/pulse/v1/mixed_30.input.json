@@ -1,0 +1,593 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "mixed_30",
+  "description": "Thirty synthetic threads mixing every rule, shaped like the realistic 31-thread regression.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "Kestrel Garden",
+    "Lumen Atelier",
+    "Pebble Orchard"
+  ],
+  "threads": [
+    {
+      "thread_id": "m-01-overdue-fee",
+      "project_id": "proj-admin",
+      "project_name": "Paperwork Desk",
+      "title": "Synthetic thread m-01-overdue-fee",
+      "status": "completed",
+      "updated_at": "2026-12-16T09:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": "Settle the synthetic overdue fee",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-16T09:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-02-deadline-form",
+      "project_id": "proj-legal",
+      "project_name": "Forms Office",
+      "title": "Synthetic thread m-02-deadline-form",
+      "status": "completed",
+      "updated_at": "2026-12-17T08:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": "Submit synthetic form today",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T08:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-03-focus-live-wait",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread m-03-focus-live-wait",
+      "status": "waiting",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": true,
+      "pending_question": "Which margin to keep?",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Choose margin",
+        "waiting_for_answer": true,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T10:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-04-client-card-wait",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread m-04-client-card-wait",
+      "status": "completed",
+      "updated_at": "2026-12-17T16:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Approve the quote",
+        "waiting_for_answer": true,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T16:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-05-focus-broken-pr",
+      "project_id": "proj-pebble",
+      "project_name": "Pebble Orchard",
+      "title": "Synthetic thread m-05-focus-broken-pr",
+      "status": "completed",
+      "updated_at": "2026-12-17T07:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 55,
+          "state": "open",
+          "checks": "failing",
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Fix failing test",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T07:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-06-hobby-broken-low",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread m-06-hobby-broken-low",
+      "status": "completed",
+      "updated_at": "2026-12-17T17:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 3,
+          "state": "open",
+          "checks": "failing",
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "Inspect failing check",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T17:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-07-client-running-action",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread m-07-client-running-action",
+      "status": "running",
+      "updated_at": "2026-12-16T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Approve the design",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-16T11:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-08-focus-finished-pr",
+      "project_id": "proj-lumen",
+      "project_name": "Lumen Atelier",
+      "title": "Synthetic thread m-08-focus-finished-pr",
+      "status": "completed",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 12,
+          "state": "open",
+          "checks": "passing",
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Merge PR 12",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": true,
+        "summarized_updated_at": "2026-12-17T12:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-09-nonfocus-finished-pr",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread m-09-nonfocus-finished-pr",
+      "status": "idle",
+      "updated_at": "2026-12-17T13:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 9,
+          "state": "open",
+          "checks": "passing",
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "m-10-focus-running-a",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread m-10-focus-running-a",
+      "status": "running",
+      "updated_at": "2026-12-17T14:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T14:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-11-focus-running-b",
+      "project_id": "proj-kestrel",
+      "project_name": "Kestrel Garden",
+      "title": "Synthetic thread m-11-focus-running-b",
+      "status": "running",
+      "updated_at": "2026-12-17T14:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "m-12-focus-idle-medium",
+      "project_id": "proj-pebble",
+      "project_name": "Pebble Orchard",
+      "title": "Synthetic thread m-12-focus-idle-medium",
+      "status": "idle",
+      "updated_at": "2026-12-17T06:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "geen",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T06:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-13-hobby-low-question",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread m-13-hobby-low-question",
+      "status": "waiting",
+      "updated_at": "2026-12-17T18:00:00Z",
+      "waiting_for_input": true,
+      "pending_question": "Low-priority question?",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T18:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-14-hobby-running",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread m-14-hobby-running",
+      "status": "running",
+      "updated_at": "2026-12-17T15:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "m-15-low-done-a",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread m-15-low-done-a",
+      "status": "completed",
+      "updated_at": "2026-12-17T05:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T05:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-16-low-done-b",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread m-16-low-done-b",
+      "status": "idle",
+      "updated_at": "2026-12-17T05:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "Niets.",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T05:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-17-stale-high",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread m-17-stale-high",
+      "status": "completed",
+      "updated_at": "2026-12-17T19:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T19:00:00Z",
+        "fingerprint_matches": false
+      }
+    },
+    {
+      "thread_id": "m-18-failed-run-focus",
+      "project_id": "proj-lumen",
+      "project_name": "Lumen Atelier",
+      "title": "Synthetic thread m-18-failed-run-focus",
+      "status": "idle",
+      "updated_at": "2026-12-17T04:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": "failed",
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "m-19-unverified-failing",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread m-19-unverified-failing",
+      "status": "running",
+      "updated_at": "2026-12-17T20:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 19,
+          "state": "open",
+          "checks": "failing",
+          "checks_unverified": true
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "m-20-ready-running",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread m-20-ready-running",
+      "status": "running",
+      "updated_at": "2026-12-17T21:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": true,
+        "summarized_updated_at": "2026-12-17T21:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-21-high-focus-running",
+      "project_id": "proj-kestrel",
+      "project_name": "Kestrel Garden",
+      "title": "Synthetic thread m-21-high-focus-running",
+      "status": "running",
+      "updated_at": "2026-12-17T03:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T03:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-22-pending-only",
+      "project_id": "proj-admin",
+      "project_name": "Paperwork Desk",
+      "title": "Synthetic thread m-22-pending-only",
+      "status": "idle",
+      "updated_at": "2026-12-17T22:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": "Confirm the address?",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "m-23-queued-focus",
+      "project_id": "proj-lumen",
+      "project_name": "Lumen Atelier",
+      "title": "Synthetic thread m-23-queued-focus",
+      "status": "queued",
+      "updated_at": "2026-12-17T02:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "m-24-starting-other",
+      "project_id": "proj-admin",
+      "project_name": "Paperwork Desk",
+      "title": "Synthetic thread m-24-starting-other",
+      "status": "starting",
+      "updated_at": "2026-12-17T02:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "m-25-low-focus-pr",
+      "project_id": "proj-pebble",
+      "project_name": "Pebble Orchard",
+      "title": "Synthetic thread m-25-low-focus-pr",
+      "status": "completed",
+      "updated_at": "2026-12-17T01:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 25,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T01:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-26-accent-title",
+      "project_id": "proj-lumen",
+      "project_name": "Lumen Atelier",
+      "title": "Révision du thème — ñandú",
+      "status": "completed",
+      "updated_at": "2026-12-17T09:15:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Relis la révision",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T09:15:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-27-closed-pr-idle",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread m-27-closed-pr-idle",
+      "status": "idle",
+      "updated_at": "2026-12-17T09:45:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 27,
+          "state": "closed",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "m-28-no-project",
+      "project_id": null,
+      "project_name": null,
+      "title": "Synthetic thread m-28-no-project",
+      "status": "idle",
+      "updated_at": "2026-12-17T23:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "m-29-medium-done-nonfocus",
+      "project_id": "proj-admin",
+      "project_name": "Paperwork Desk",
+      "title": "Synthetic thread m-29-medium-done-nonfocus",
+      "status": "completed",
+      "updated_at": "2026-12-17T11:30:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T11:30:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "m-30-high-low-question",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread m-30-high-low-question",
+      "status": "waiting",
+      "updated_at": "2026-12-17T00:30:00Z",
+      "waiting_for_input": true,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T00:30:00Z",
+        "fingerprint_matches": true
+      }
+    }
+  ]
+}

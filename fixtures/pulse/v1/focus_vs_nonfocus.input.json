@@ -1,0 +1,219 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "focus_vs_nonfocus",
+  "description": "Focus matched by project_id or project_name (ASCII case-insensitive, focus entries trimmed, empty entries ignored).",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "PROJ-KESTREL",
+    "  proj-heron \t",
+    "",
+    "   "
+  ],
+  "threads": [
+    {
+      "thread_id": "foc-by-name",
+      "project_id": "proj-x1",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread foc-by-name",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "foc-by-name-case",
+      "project_id": "proj-x2",
+      "project_name": "AURORA labs",
+      "title": "Synthetic thread foc-by-name-case",
+      "status": "running",
+      "updated_at": "2026-12-17T09:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "foc-by-id",
+      "project_id": "proj-kestrel",
+      "project_name": "Something Else",
+      "title": "Synthetic thread foc-by-id",
+      "status": "running",
+      "updated_at": "2026-12-17T08:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "foc-trimmed-entry",
+      "project_id": "proj-heron",
+      "project_name": "Heron Bay",
+      "title": "Synthetic thread foc-trimmed-entry",
+      "status": "running",
+      "updated_at": "2026-12-17T07:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "foc-idle-nothing",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread foc-idle-nothing",
+      "status": "idle",
+      "updated_at": "2026-12-17T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "foc-idle-medium",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread foc-idle-medium",
+      "status": "idle",
+      "updated_at": "2026-12-17T06:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T06:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "foc-idle-high",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread foc-idle-high",
+      "status": "idle",
+      "updated_at": "2026-12-17T05:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T05:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "foc-running-open-pr",
+      "project_id": "proj-kestrel",
+      "project_name": "Kestrel Garden",
+      "title": "Synthetic thread foc-running-open-pr",
+      "status": "running",
+      "updated_at": "2026-12-17T04:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 41,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "nonfoc-running",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread nonfoc-running",
+      "status": "running",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "nonfoc-no-project",
+      "project_id": null,
+      "project_name": null,
+      "title": "Synthetic thread nonfoc-no-project",
+      "status": "running",
+      "updated_at": "2026-12-17T13:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "nonfoc-empty-name",
+      "project_id": "",
+      "project_name": "",
+      "title": "Synthetic thread nonfoc-empty-name",
+      "status": "running",
+      "updated_at": "2026-12-17T03:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "foc-vs-nonfoc-action-a",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread foc-vs-nonfoc-action-a",
+      "status": "running",
+      "updated_at": "2026-12-17T02:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Check copy",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T02:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "foc-vs-nonfoc-action-b",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread foc-vs-nonfoc-action-b",
+      "status": "running",
+      "updated_at": "2026-12-17T14:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Check copy",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T14:00:00Z",
+        "fingerprint_matches": true
+      }
+    }
+  ]
+}

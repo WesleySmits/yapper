@@ -1,0 +1,253 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "identical_timestamp_ties",
+  "description": "Ten threads share one updated_at and tie-zz-newer is one second newer: band decides first; inside band 4 the order is focus, action, updated_at descending, then thread_id ascending (byte order). Urgency as a same-band tie-break is covered by other cases.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": [
+    {
+      "thread_id": "tie-c",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-c",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 1,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "tie-a",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-a",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 2,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "tie-B",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-B",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 3,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "tie-b",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-b",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 4,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "tie-10",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-10",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 5,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "tie-9",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-9",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 6,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "tie-focus",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread tie-focus",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 7,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "tie-action",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-action",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 8,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Merge it",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T10:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "tie-high",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-high",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 9,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T10:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "tie-low-band6",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-low-band6",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 10,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T10:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "tie-zz-newer",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread tie-zz-newer",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:01Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 11,
+          "state": "open",
+          "checks": null,
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "unicode_titles_and_ids",
+  "description": "Non-ASCII titles, project names and thread ids. Ordering is code-point (UTF-8 byte) order, never locale collation; project/status matching folds ASCII case only; question emptiness uses Unicode whitespace trim.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Café Noël",
+    "  proj-spaced  "
+  ],
+  "threads": [
+    {
+      "thread_id": "uni-é-accent",
+      "project_id": "proj-cafe",
+      "project_name": "Café Noël",
+      "title": "Crème brûlée façade für Zoë",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-e-plain",
+      "project_id": "proj-cafe",
+      "project_name": "Café Noël",
+      "title": "Plain ASCII title",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-Ａ-fullwidth",
+      "project_id": "proj-cafe",
+      "project_name": "Café Noël",
+      "title": "全角タイトル テスト",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-😀-emoji",
+      "project_id": "proj-cafe",
+      "project_name": "Café Noël",
+      "title": "Emoji 🚀 title ✨",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-z-last",
+      "project_id": "proj-cafe",
+      "project_name": "Café Noël",
+      "title": "Ünïcödé ñame",
+      "status": "running",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-upper-nonascii",
+      "project_id": "proj-noel",
+      "project_name": "CAFÉ NOËL",
+      "title": "Upper-case non-ASCII project",
+      "status": "running",
+      "updated_at": "2026-12-17T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-ascii-case",
+      "project_id": "proj-ascii",
+      "project_name": "caFé noël",
+      "title": "ASCII-case-variant project",
+      "status": "running",
+      "updated_at": "2026-12-17T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-nbsp-question",
+      "project_id": "proj-misc",
+      "project_name": "Misc Sandbox",
+      "title": "Vraag met spaties",
+      "status": "idle",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": "  \t",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-zwsp-question",
+      "project_id": "proj-misc",
+      "project_name": "Misc Sandbox",
+      "title": "Zero-width question",
+      "status": "idle",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": "​",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "uni-status-upper",
+      "project_id": "proj-misc",
+      "project_name": "Misc Sandbox",
+      "title": "Statut RUNNING en capitales",
+      "status": "RUNNING",
+      "updated_at": "2026-12-17T09:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Bevestig de résumé",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T09:00:00Z",
+        "fingerprint_matches": true
+      }
+    }
+  ]
+}

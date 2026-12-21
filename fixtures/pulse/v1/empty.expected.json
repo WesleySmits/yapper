@@ -1,0 +1,13 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "empty",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "top_n": 5,
+  "order": [],
+  "top_five": [],
+  "threads": []
+}

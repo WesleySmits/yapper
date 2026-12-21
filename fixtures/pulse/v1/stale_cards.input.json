@@ -1,0 +1,192 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "stale_cards",
+  "description": "Cards are ignored unless summarized_updated_at == updated_at and the fingerprint matches; stale signals fall back to unscored medium.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": [
+    {
+      "thread_id": "stale-high-old-ts",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread stale-high-old-ts",
+      "status": "completed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T09:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "stale-high-fp",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread stale-high-fp",
+      "status": "completed",
+      "updated_at": "2026-12-17T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T11:00:00Z",
+        "fingerprint_matches": false
+      }
+    },
+    {
+      "thread_id": "fresh-high",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread fresh-high",
+      "status": "completed",
+      "updated_at": "2026-12-17T08:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T08:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "stale-low-done",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread stale-low-done",
+      "status": "completed",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T12:00:00Z",
+        "fingerprint_matches": false
+      }
+    },
+    {
+      "thread_id": "fresh-low-done",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread fresh-low-done",
+      "status": "completed",
+      "updated_at": "2026-12-17T13:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T13:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "stale-wait-answer",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread stale-wait-answer",
+      "status": "completed",
+      "updated_at": "2026-12-17T14:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": true,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T13:59:59Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "stale-action",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread stale-action",
+      "status": "running",
+      "updated_at": "2026-12-17T15:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": "Stale action",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T15:00:00Z",
+        "fingerprint_matches": false
+      }
+    },
+    {
+      "thread_id": "stale-ready-flag",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread stale-ready-flag",
+      "status": "running",
+      "updated_at": "2026-12-17T16:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": true,
+        "summarized_updated_at": "2026-12-17T16:00:00.000Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "stale-low-focus",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread stale-low-focus",
+      "status": "idle",
+      "updated_at": "2026-12-17T07:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T06:00:00Z",
+        "fingerprint_matches": true
+      }
+    }
+  ]
+}

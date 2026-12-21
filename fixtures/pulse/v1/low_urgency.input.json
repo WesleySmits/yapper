@@ -1,0 +1,192 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "low_urgency",
+  "description": "Low urgency never leaves band 6/7, but keeps its honest tier (waiting/blocked/review/focus/other).",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": [
+    {
+      "thread_id": "low-live-input",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread low-live-input",
+      "status": "waiting",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": true,
+      "pending_question": "Optional question?",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T10:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "low-card-wait",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread low-card-wait",
+      "status": "completed",
+      "updated_at": "2026-12-17T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": true,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T11:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "low-failing-focus-pr",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread low-failing-focus-pr",
+      "status": "completed",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 21,
+          "state": "open",
+          "checks": "failing",
+          "checks_unverified": false
+        }
+      ],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "Look at CI",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T12:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "low-ready-review",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread low-ready-review",
+      "status": "running",
+      "updated_at": "2026-12-17T13:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": true,
+        "summarized_updated_at": "2026-12-17T13:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "low-focus-running",
+      "project_id": "proj-kestrel",
+      "project_name": "Kestrel Garden",
+      "title": "Synthetic thread low-focus-running",
+      "status": "running",
+      "updated_at": "2026-12-17T14:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T14:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "low-action-nonfocus",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread low-action-nonfocus",
+      "status": "running",
+      "updated_at": "2026-12-17T15:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": "Maybe tidy up",
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T15:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "low-done",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread low-done",
+      "status": "idle",
+      "updated_at": "2026-12-17T16:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "low",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T16:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "medium-unscored",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread medium-unscored",
+      "status": "running",
+      "updated_at": "2026-12-17T09:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "medium-scored",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread medium-scored",
+      "status": "running",
+      "updated_at": "2026-12-17T08:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "medium",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T08:00:00Z",
+        "fingerprint_matches": true
+      }
+    }
+  ]
+}

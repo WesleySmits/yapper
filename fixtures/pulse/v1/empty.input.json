@@ -1,0 +1,11 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "empty",
+  "description": "No open threads: empty order and empty top five.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": []
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "t3voice.pulse.v1",
+  "case": "errors_and_blocked",
+  "description": "Failed status, failed latest run, verified vs unverified failing checks, closed PRs and check-label variants.",
+  "now": "2026-12-18T09:00:00Z",
+  "focus_projects": [
+    "Aurora Labs",
+    "proj-kestrel"
+  ],
+  "threads": [
+    {
+      "thread_id": "err-status-failed",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread err-status-failed",
+      "status": "failed",
+      "updated_at": "2026-12-17T10:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "err-status-FAILED-case",
+      "project_id": "proj-hobby",
+      "project_name": "Hobby Workshop",
+      "title": "Synthetic thread err-status-FAILED-case",
+      "status": "FAILED",
+      "updated_at": "2026-12-17T09:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "err-run-failed",
+      "project_id": "proj-aurora",
+      "project_name": "Aurora Labs",
+      "title": "Synthetic thread err-run-failed",
+      "status": "idle",
+      "updated_at": "2026-12-17T11:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": "Failed",
+      "pull_requests": [],
+      "card": null
+    },
+    {
+      "thread_id": "err-pr-failing",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-pr-failing",
+      "status": "running",
+      "updated_at": "2026-12-17T12:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 31,
+          "state": "open",
+          "checks": "failing",
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "err-pr-failure-upper",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-pr-failure-upper",
+      "status": "running",
+      "updated_at": "2026-12-17T08:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 32,
+          "state": "OPEN",
+          "checks": "FAILURE",
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "err-pr-error",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-pr-error",
+      "status": "running",
+      "updated_at": "2026-12-17T07:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 33,
+          "state": null,
+          "checks": "error",
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "err-pr-failed-unverified",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-pr-failed-unverified",
+      "status": "running",
+      "updated_at": "2026-12-17T13:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 34,
+          "state": "open",
+          "checks": "failed",
+          "checks_unverified": true
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "err-pr-closed-failing",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-pr-closed-failing",
+      "status": "completed",
+      "updated_at": "2026-12-17T14:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 35,
+          "state": "closed",
+          "checks": "failing",
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "err-pr-check-red",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-pr-check-red",
+      "status": "running",
+      "updated_at": "2026-12-17T15:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [
+        {
+          "number": 36,
+          "state": "open",
+          "checks": "red",
+          "checks_unverified": false
+        }
+      ],
+      "card": null
+    },
+    {
+      "thread_id": "err-failed-plus-high",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-failed-plus-high",
+      "status": "failed",
+      "updated_at": "2026-12-17T06:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": null,
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": {
+        "urgency": "high",
+        "action_for_owner": null,
+        "waiting_for_answer": false,
+        "ready_for_review_or_settle": false,
+        "summarized_updated_at": "2026-12-17T06:00:00Z",
+        "fingerprint_matches": true
+      }
+    },
+    {
+      "thread_id": "err-failed-plus-question",
+      "project_id": "proj-client",
+      "project_name": "Client Harbor",
+      "title": "Synthetic thread err-failed-plus-question",
+      "status": "failed",
+      "updated_at": "2026-12-17T05:00:00Z",
+      "waiting_for_input": false,
+      "pending_question": "Retry with option B?",
+      "latest_run_status": null,
+      "pull_requests": [],
+      "card": null
+    }
+  ]
+}
