@@ -343,6 +343,34 @@ mod tests {
     }
 
     #[test]
+    fn dutch_and_english_follow_the_speaker_in_both_live_modes_and_backend() {
+        let owner = OwnerName::default();
+        for (locale, follow, switch, fixed) in [
+            (
+                Locale::Nl,
+                "Volg per beurt",
+                "Wissel direct",
+                "altijd in het Nederlands",
+            ),
+            (
+                Locale::En,
+                "on each turn",
+                "Switch immediately",
+                "always reply in English",
+            ),
+        ] {
+            for prompt in [
+                live_instructions(locale, &owner),
+                plain_live_instructions(locale, &owner),
+                backend_base_instructions(locale, &owner),
+            ] {
+                assert!(prompt.contains(follow) && prompt.contains(switch));
+                assert!(!prompt.contains(fixed));
+            }
+        }
+    }
+
+    #[test]
     fn the_live_prompt_keeps_policy_headings_and_briefing_prefixes_in_every_locale() {
         for locale in Locale::ALL {
             let live = live_instructions(locale, &OwnerName::default());

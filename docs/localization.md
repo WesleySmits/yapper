@@ -69,7 +69,7 @@ Voice resolves the active locale once at startup in strict priority order:
   - **Another language**: any other value, including regional or other spellings (`nl-NL`, `pt-PT`, `pt`, `zh-Hant`), an empty tag or a language Voice does not support. The card is skipped (`language_mismatches`), so Voice never speaks a summary in the wrong language; the thread falls back to its own data (last message snippet) or local summarization.
   - **No `card.locale` (Core before localization)**: those Cores wrote Dutch cards only. Accepted only when Voice runs in `nl`; skipped (`unspecified_language`) for every other locale.
 - **Integration probe**: `cargo run -p t3voice-t3 --example core_digests_probe` reads one JSON step per stdin line and runs the real `CoreClient::summary_cards` and `ThreadIndex` card handling against a running Core, printing one JSON line per step. It never reads the Keychain; the credential comes from the step. The run 11.1 cross-repo test drives it.
-- **Cross-language prompt safety**: Live and backend prompts instruct the model to speak strictly in the active Voice locale and translate or summarize any Core/thread text that arrives in another language while keeping technical identifiers and quoted user content verbatim.
+- **Spoken language**. With Dutch or English selected, Yapper follows the speaker between Dutch and English during a call. An explicit language request takes priority. Short confirmations, technical terms and Brain results do not trigger a switch. The UI, greeting and summary selection still use the configured locale. Other locales keep their configured reply language. Preserve identifiers and quoted user content verbatim.
 
 ### 2. Local thread index & OpenAI summarizer
 
