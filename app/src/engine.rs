@@ -6,7 +6,8 @@
 //! runtime-agnostic, so the UI can await `changed()` on GPUI's own executor.
 
 use crate::prompts::{
-    backend_instructions_with_memory_for, live_greeting, live_instructions, plain_live_instructions,
+    backend_instructions_with_memory_for, live_greeting, live_instructions,
+    plain_live_instructions, with_thread_context,
 };
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -88,6 +89,8 @@ pub struct Snapshot {
     pub idle_warning: bool,
     /// The microphone is off for this call. Read it through [`Snapshot::is_muted`].
     pub muted: bool,
+    /// The thread this call, or the last one, was started from.
+    pub thread: Option<ThreadContext>,
     /// One short localized line about the local thread index.
     pub index: String,
     /// True while the background thread index is refreshing.
@@ -117,10 +120,48 @@ impl Snapshot {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// The T3 Code thread a call was started from. The ids end up in a prompt, so
+/// only [`ThreadContext::new`] makes one, and it takes nothing but plain ids.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ThreadContext {
+    environment_id: String,
+    thread_id: String,
+}
+
+impl ThreadContext {
+    pub fn new(environment_id: String, thread_id: String) -> Option<Self> {
+        let plain = |id: &str| {
+            (1..=128).contains(&id.len())
+                && id.starts_with(|c: char| c.is_ascii_alphanumeric())
+                && id
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"._:-".contains(&b))
+        };
+        (plain(&environment_id) && plain(&thread_id)).then_some(Self {
+            environment_id,
+            thread_id,
+        })
+    }
+
+    pub fn environment_id(&self) -> &str {
+        &self.environment_id
+    }
+
+    pub fn thread_id(&self) -> &str {
+        &self.thread_id
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Command {
     /// Start a call when idle, end it when connecting or active.
     ToggleCall,
+    /// Start a call when idle. Never ends one, unlike [`Command::ToggleCall`].
+    StartCall(Option<ThreadContext>),
+    /// End a connecting or active call. Never starts one.
+    EndCall,
+    /// Microphone off (`true`) or on, for the running call only.
+    SetMuted(bool),
     /// Microphone off or on, for the running call only.
     ToggleMute,
     /// Open the T3 Code approval page and wait for the credential.
@@ -164,6 +205,18 @@ impl EngineHandle {
                 runtime.block_on(run(command_rx, snapshot_tx));
             })
             .expect("engine thread");
+        Self {
+            commands,
+            snapshots,
+        }
+    }
+
+    /// A handle without an engine, for tests of what sits on top of it.
+    #[cfg(test)]
+    pub fn fake(
+        commands: mpsc::UnboundedSender<Command>,
+        snapshots: watch::Receiver<Snapshot>,
+    ) -> Self {
         Self {
             commands,
             snapshots,
@@ -794,7 +847,11 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
                 let Some(command) = command else { break };
                 let phase = snapshots.borrow().phase;
                 match (command, phase) {
-                    (Command::ToggleCall, CallPhase::Idle) => {
+                    (command @ (Command::ToggleCall | Command::StartCall(_)), CallPhase::Idle) => {
+                        let context = match command {
+                            Command::StartCall(context) => context,
+                            _ => None,
+                        };
                         last_error = None;
                         sync_call_active(&call_active, &call_started, CallPhase::Connecting);
                         snapshots.send_modify(|s| {
@@ -805,6 +862,7 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
                             s.assistant_caption.clear();
                             s.seconds = 0;
                             s.muted = false;
+                            s.thread = context.clone();
                         });
                         match openai_key(&settings, secrets.clone()).await {
                             Ok(key) => {
@@ -846,10 +904,10 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
                                         if let Some(limit) = std::env::var("T3VOICE_TOOL_LIMIT").ok().and_then(|v| v.parse().ok()) {
                                             tools.truncate(limit);
                                         }
-                                        let live_prompt = match std::env::var("T3VOICE_LIVE_PROMPT").as_deref() {
+                                        let live_prompt = with_thread_context(locale, &settings.owner_name, match std::env::var("T3VOICE_LIVE_PROMPT").as_deref() {
                                             Ok("plain") => plain_live_instructions(locale, &settings.owner_name),
                                             _ => live_instructions(locale, &settings.owner_name),
-                                        };
+                                        }, context.as_ref());
                                         let projects = projects_for_prompt(t3.as_ref(), PROJECTS_PATIENCE).await;
                                         // Resolve memory, focus line, focus projects, and
                                         // expected summarizer context from ONE atomic
@@ -934,11 +992,16 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
                                                 locale,
                                                 backend: Backend {
                                                     model: settings.backend_model.clone(),
-                                                    instructions: backend_instructions_with_memory_for(
+                                                    instructions: with_thread_context(
                                                         locale,
                                                         &settings.owner_name,
-                                                        projects.as_deref(),
-                                                        memory_text.as_deref(),
+                                                        backend_instructions_with_memory_for(
+                                                            locale,
+                                                            &settings.owner_name,
+                                                            projects.as_deref(),
+                                                            memory_text.as_deref(),
+                                                        ),
+                                                        context.as_ref(),
                                                     ),
                                                     tools,
                                                     reasoning_effort: settings.backend_effort.clone(),
@@ -974,7 +1037,10 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
                             }
                         }
                     }
-                    (Command::ToggleCall, CallPhase::Connecting | CallPhase::Active) => {
+                    (
+                        Command::ToggleCall | Command::EndCall,
+                        CallPhase::Connecting | CallPhase::Active,
+                    ) => {
                         ended_by = "user";
                         snapshots.send_modify(|s| {
                             s.phase = CallPhase::Ending;
@@ -986,15 +1052,26 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
                             call.stop();
                         }
                     }
-                    (Command::ToggleCall, CallPhase::Ending) => {}
-                    (Command::ToggleMute, CallPhase::Connecting | CallPhase::Active) => {
+                    (Command::ToggleCall, CallPhase::Ending)
+                    | (Command::StartCall(_), _)
+                    | (Command::EndCall, CallPhase::Idle | CallPhase::Ending) => {}
+                    (
+                        command @ (Command::ToggleMute | Command::SetMuted(_)),
+                        CallPhase::Connecting | CallPhase::Active,
+                    ) => {
                         if let Some(call) = &call {
-                            let muted = !snapshots.borrow().muted;
+                            let muted = match command {
+                                Command::SetMuted(muted) => muted,
+                                _ => !snapshots.borrow().muted,
+                            };
                             call.set_muted(muted);
                             snapshots.send_modify(|s| s.muted = muted);
                         }
                     }
-                    (Command::ToggleMute, CallPhase::Idle | CallPhase::Ending) => {}
+                    (
+                        Command::ToggleMute | Command::SetMuted(_),
+                        CallPhase::Idle | CallPhase::Ending,
+                    ) => {}
                     (Command::Interrupt, _) => {
                         if let Some(call) = &call {
                             call.interrupt();

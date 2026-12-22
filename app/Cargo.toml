@@ -13,6 +13,12 @@ tokio.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 async-trait.workspace = true
+# The loopback listener of `control.rs`; reqwest already brings hyper.
+base64.workspace = true
+getrandom = "0.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "http2"] }
 # Bare GPUI only: the `component` layer enumerates every installed font in its
 # init (about 100 ms on macOS), which would land before the first frame.

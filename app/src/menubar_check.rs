@@ -29,7 +29,7 @@ pub async fn run(bar: &MenuBar, engine: &EngineHandle, cx: &mut AsyncApp) {
 
 async fn steps(bar: &MenuBar, engine: &EngineHandle, cx: &mut AsyncApp) -> Result<(), String> {
     check_quit_item()?;
-    let shortcuts: Vec<_> = bar.shortcuts.iter().map(|s| s.command).collect();
+    let shortcuts: Vec<_> = bar.shortcuts.iter().map(|s| s.command.clone()).collect();
     println!("menubalk: geregistreerde sneltoetsen={shortcuts:?}");
     if shortcuts.len() != 2 {
         return Err("sneltoets al in gebruik".into());
@@ -107,7 +107,7 @@ fn active(snapshot: &Snapshot) -> bool {
 }
 
 fn press(shortcut: shortcuts::Shortcut) -> Result<(), String> {
-    shortcuts::simulate(shortcut)
+    shortcuts::simulate(shortcut.clone())
         .then_some(())
         .ok_or_else(|| format!("sneltoets {:?} niet afgehandeld", shortcut.command))
 }
