@@ -87,6 +87,7 @@ Three tests need the real Keychain, audio devices or a running T3 Code and are m
 ## Privacy and costs
 
 - During a conversation, your voice, the transcript and the tool results the model asks for go to OpenAI.
+- Local call history is off by default. Set `T3VOICE_HISTORY=1` to keep the last 30 completed calls as private JSON files in `~/Library/Application Support/Yapper/History/`. They include transcript text, start time, duration, thread identifiers, tool names and audio underrun counts. Audio, raw tool arguments and tool results are excluded. Credential redaction is best effort. Treat the files as sensitive. Unset the variable and restart to stop recording. Delete the files to clear existing history.
 - The app log in `~/Library/Logs/T3 Voice/` (the folder keeps its earlier name, so existing installations keep working) holds no keys, audio or transcript text by default. Tool arguments and an audio dump are off unless you turn them on; see [docs/diagnostics.md](docs/diagnostics.md).
 - The OpenAI key is sent only over TLS to OpenAI's own host. A mock or any other URL gets a placeholder.
 

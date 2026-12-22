@@ -491,6 +491,8 @@ async fn a_complete_call_follows_the_documented_sequence() {
         },
         CallEvent::ToolStarted {
             name: "lookup".into(),
+            thread_id: None,
+            environment_id: None,
         },
         CallEvent::ToolFinished {
             name: "lookup".into(),

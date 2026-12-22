@@ -17,12 +17,14 @@ use t3voice_core::{Locale, OwnerName, ProjectRef, t, tf};
 const PROJECTS_LIMIT: usize = 8_000;
 const PROJECT_NAME_LIMIT: usize = 60;
 
+const PIN_RULE: &str = "For pinned thread counts, use pinnedOpenLocal from a fresh briefing or t3_triage. Say it covers open non-snoozed threads on this Mac only. Never infer zero from missing data or count a partial page. For other environments or stale data check pinned on all relevant t3_thread_list pages.";
+
 /// Full GPT-Live conversation prompt for `locale` and `owner`.
 /// Keeps the OpenAI policy headings (`docs/openai/README.md`) and aligns the
 /// briefing markers with `t3voice_t3::ThreadIndex`.
 pub fn live_instructions(locale: Locale, owner: &OwnerName) -> String {
     let owner_start = owner.sentence_start_for(locale);
-    tf(
+    let prompt = tf(
         locale,
         "prompts.live",
         &[
@@ -31,17 +33,19 @@ pub fn live_instructions(locale: Locale, owner: &OwnerName) -> String {
             ("priorities_prefix", t(locale, "briefing.priorities_prefix")),
             ("overview_prefix", t(locale, "briefing.overview_prefix")),
         ],
-    )
+    );
+    format!("{prompt}\n{PIN_RULE}")
 }
 
 /// The one-paragraph prompt of the first version, without policy headings.
 /// Only used with `T3VOICE_LIVE_PROMPT=plain`, to compare the two.
 pub fn plain_live_instructions(locale: Locale, owner: &OwnerName) -> String {
-    tf(
+    let prompt = tf(
         locale,
         "prompts.live_plain",
         &[("owner", owner.as_str_for(locale))],
-    )
+    );
+    format!("{prompt}\n{PIN_RULE}")
 }
 
 /// Opening greeting instruction for `locale` and `owner`.
@@ -56,7 +60,7 @@ pub fn live_greeting(locale: Locale, owner: &OwnerName) -> String {
 /// Base backend instructions without memory or project table.
 pub fn backend_base_instructions(locale: Locale, owner: &OwnerName) -> String {
     let owner_start = owner.sentence_start_for(locale);
-    tf(
+    let prompt = tf(
         locale,
         "prompts.backend",
         &[
@@ -71,7 +75,8 @@ pub fn backend_base_instructions(locale: Locale, owner: &OwnerName) -> String {
             ),
             ("no_live_ci", t(locale, "triage.token.no_live_ci")),
         ],
-    )
+    );
+    format!("{prompt}\n{PIN_RULE}")
 }
 
 /// Backend instructions for `locale` and `owner`, with optional stable owner

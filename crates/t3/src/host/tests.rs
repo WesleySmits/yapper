@@ -865,6 +865,7 @@ async fn local_t3_triage_runs_without_mcp_roundtrip_and_handles_filters_and_empt
         synced_at_epoch_secs: Some(1_700_000_000),
         threads: vec![
             IndexedThread {
+                pinned: None,
                 thread_id: "t-focus".into(),
                 project_id: Some("p-voice".into()),
                 project_name: Some("T3 Voice".into()),
@@ -880,6 +881,7 @@ async fn local_t3_triage_runs_without_mcp_roundtrip_and_handles_filters_and_empt
                 card: None,
             },
             IndexedThread {
+                pinned: None,
                 thread_id: "t-wait".into(),
                 project_id: Some("p-shop".into()),
                 project_name: Some("Webshop".into()),
@@ -1077,6 +1079,7 @@ async fn pull_request_read_gh_fallback_only_runs_for_verified_github_com_prs() {
             synced_at_epoch_secs: Some(1_700_000_000),
             threads: vec![
                 IndexedThread {
+                    pinned: None,
                     thread_id: "t-gh".into(),
                     project_id: None,
                     project_name: None,
@@ -1099,6 +1102,7 @@ async fn pull_request_read_gh_fallback_only_runs_for_verified_github_com_prs() {
                     card: None,
                 },
                 IndexedThread {
+                    pinned: None,
                     thread_id: "t-ghe".into(),
                     project_id: None,
                     project_name: None,

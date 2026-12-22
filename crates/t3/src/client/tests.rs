@@ -683,6 +683,7 @@ async fn index_source_lists_open_threads_reads_snippets_and_pr_checks() {
         "updatedAt": "2026-12-17T12:00:00Z",
         "settled": false,
         "snoozed": false,
+        "pinned": true,
         "waitingForInput": false,
         "pullRequests": [{
             "host": "github.com",
@@ -756,6 +757,7 @@ async fn index_source_lists_open_threads_reads_snippets_and_pr_checks() {
     let listed = IndexSource::open_threads(client.as_ref()).await.unwrap();
     assert_eq!(listed.len(), 1);
     assert_eq!(listed[0].thread_id, "t1");
+    assert_eq!(listed[0].pinned, Some(true));
     let prs = listed[0].pull_requests.as_ref().unwrap();
     assert_eq!(prs.len(), 1);
     assert_eq!(prs[0].number, 42);

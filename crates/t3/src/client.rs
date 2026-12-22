@@ -549,6 +549,7 @@ fn listed_thread(value: &Value) -> Result<Option<ListedThread>> {
         .or_else(|| text(&value["createdAt"]))
         .unwrap_or_default();
     Ok(Some(ListedThread {
+        pinned: value["pinned"].as_bool(),
         thread_id,
         project_id: text(&value["projectId"]),
         title: text(&value["title"]).unwrap_or_default(),

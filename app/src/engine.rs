@@ -861,6 +861,7 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Request>, snapshots: watch::S
     let mut running_tools: usize = 0;
     let mut backend_tokens = BackendTokens::default();
     let mut clock: Option<Clock> = None;
+    let mut history = None;
     let mut ended_by = "service";
 
     loop {
@@ -991,6 +992,7 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Request>, snapshots: watch::S
                                         running_tools = 0;
                                         backend_tokens = BackendTokens::default();
                                         ended_by = "service";
+                                        history = crate::history::History::start(context.as_ref(), locale.code());
                                         call = Some(LiveCall::start(
                                             &tokio::runtime::Handle::current(),
                                             LiveConfig {
@@ -1249,6 +1251,9 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Request>, snapshots: watch::S
             }
             event = call_events.recv() => {
                 let Some(event) = event else { break };
+                if let Some(record) = history.as_mut() {
+                    record.observe(&event);
+                }
                 match event {
                     CallEvent::Connecting => {}
                     CallEvent::Started { .. } => {
@@ -1350,6 +1355,9 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Request>, snapshots: watch::S
                         confirmed,
                     } => {
                         let audio = call.as_ref().map(LiveCall::audio_stats).unwrap_or_default();
+                        if let Some(record) = history.take() {
+                            record.finish(seconds, ended_by, confirmed, audio.underruns);
+                        }
                         call = None;
                         clock = None;
                         t3voice_core::logln!(
@@ -1689,6 +1697,7 @@ mod tests {
         };
         for i in 0..70 {
             index.threads.push(IndexedThread {
+                pinned: None,
                 thread_id: format!("thr-{i:03}"),
                 project_id: Some("p1".into()),
                 project_name: Some("T3 Voice".into()),
@@ -1734,6 +1743,7 @@ mod tests {
             synced_at_epoch_secs: Some(now),
             threads: (1..=5)
                 .map(|i| IndexedThread {
+                    pinned: None,
                     thread_id: format!("jp-{i}"),
                     project_id: Some("p-jp".into()),
                     project_name: Some("日本語プロジェクト".into()),

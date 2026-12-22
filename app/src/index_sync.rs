@@ -1212,6 +1212,7 @@ mod tests {
         let store = IndexStore::new(dir.join("thread-index.json"));
         let mut initial = ThreadIndex::default();
         initial.threads.push(IndexedThread {
+            pinned: None,
             thread_id: "t1".into(),
             project_id: None,
             project_name: None,
@@ -1320,6 +1321,7 @@ mod tests {
         let store = IndexStore::new(dir.join("thread-index.json"));
         let mut initial = ThreadIndex::default();
         initial.threads.push(IndexedThread {
+            pinned: None,
             thread_id: "t1".into(),
             project_id: None,
             project_name: None,
@@ -1339,6 +1341,7 @@ mod tests {
         let source = Arc::new(ConcurrentCardWriterSource {
             store: store.clone(),
             thread: ListedThread {
+                pinned: None,
                 thread_id: "t1".into(),
                 project_id: None,
                 title: "T".into(),
@@ -1427,6 +1430,7 @@ mod tests {
         let store = IndexStore::new(dir.join("thread-index.json"));
         let mut initial = ThreadIndex::default();
         initial.threads.push(IndexedThread {
+            pinned: None,
             thread_id: "t-other".into(),
             project_id: None,
             project_name: Some("saffron".into()),
@@ -1442,6 +1446,7 @@ mod tests {
             card: None,
         });
         initial.threads.push(IndexedThread {
+            pinned: None,
             thread_id: "t-tidewater".into(),
             project_id: None,
             project_name: Some("tidewater".into()),
@@ -1545,6 +1550,7 @@ mod tests {
         let store = IndexStore::new(dir.join("thread-index.json"));
         let mut initial = ThreadIndex::default();
         initial.threads.push(IndexedThread {
+            pinned: None,
             thread_id: "t-saffron".into(),
             project_id: Some("p-saffron".into()),
             project_name: Some("saffron".into()),
@@ -1582,6 +1588,7 @@ mod tests {
             focus: shared_focus.clone(),
             threads: vec![
                 ListedThread {
+                    pinned: None,
                     thread_id: "t-saffron".into(),
                     project_id: Some("p-saffron".into()),
                     title: "saffron".into(),
@@ -1591,6 +1598,7 @@ mod tests {
                     pull_requests: Some(Vec::new()),
                 },
                 ListedThread {
+                    pinned: None,
                     thread_id: "t-tidewater".into(),
                     project_id: Some("p-tidewater".into()),
                     title: "tidewater".into(),
@@ -1720,6 +1728,7 @@ mod tests {
         );
         let mut initial = ThreadIndex::default();
         let mut thread = IndexedThread {
+            pinned: None,
             thread_id: "t1".into(),
             project_id: None,
             project_name: Some("tidewater".into()),
@@ -1752,6 +1761,7 @@ mod tests {
         store.save(&initial).unwrap();
 
         let source = Arc::new(StaticSource(vec![ListedThread {
+            pinned: None,
             thread_id: "t1".into(),
             project_id: None,
             title: "Pilot".into(),
@@ -1997,6 +2007,7 @@ mod tests {
         let mut initial = ThreadIndex::default();
         for i in 1..=8 {
             initial.threads.push(IndexedThread {
+                pinned: None,
                 thread_id: format!("t{i}"),
                 project_id: None,
                 project_name: Some("T3 Voice".into()),
@@ -2097,6 +2108,7 @@ mod tests {
         let mut initial = ThreadIndex::default();
         for i in 1..=2 {
             initial.threads.push(IndexedThread {
+                pinned: None,
                 thread_id: format!("t{i}"),
                 project_id: None,
                 project_name: Some("T3 Voice".into()),
@@ -2213,6 +2225,7 @@ mod tests {
         async fn open_threads(&self) -> Result<Vec<ListedThread>> {
             Ok((1..=6)
                 .map(|i| ListedThread {
+                    pinned: None,
                     thread_id: format!("t-new-{i}"),
                     project_id: None,
                     title: format!("Nieuwe thread {i}"),
@@ -2256,6 +2269,7 @@ mod tests {
         let store = IndexStore::new(dir.join("thread-index.json"));
         let mut initial = ThreadIndex::default();
         initial.threads.push(IndexedThread {
+            pinned: None,
             thread_id: "t-existing".into(),
             project_id: None,
             project_name: None,
