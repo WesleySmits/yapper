@@ -97,6 +97,7 @@ Three tests need the real Keychain, audio devices or a running T3 Code and are m
 | [docs/identity.md](docs/identity.md) | Bundle ID, Keychain service, upgrades |
 | [docs/profile.md](docs/profile.md) | Local profile outside Git |
 | [docs/memory.md](docs/memory.md) | `memory.md` and the optional Notion sync |
+| [docs/call-control.md](docs/call-control.md) | Start and control calls from a local desktop frontend |
 | [docs/diagnostics.md](docs/diagnostics.md) | Logs, traces and privacy |
 | [docs/core-shadow.md](docs/core-shadow.md) | Optional connection to Brain |
 | [docs/openai/README.md](docs/openai/README.md) | The OpenAI protocol parts the client uses |

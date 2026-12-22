@@ -9,6 +9,7 @@
 //! [`backend_instructions_with_memory_for`] adds the projects with their ids,
 //! so that a request about a project by name does not start with a lookup.
 
+use crate::engine::ThreadContext;
 use std::collections::HashMap;
 use t3voice_core::{Locale, OwnerName, ProjectRef, t, tf};
 
@@ -102,6 +103,29 @@ pub fn backend_instructions_with_memory_for(
     parts.join("\n\n")
 }
 
+/// Tells the model which thread the call was started from, so that "this
+/// thread" means something. Background only: it asks for no action.
+pub fn with_thread_context(
+    locale: Locale,
+    owner: &OwnerName,
+    prompt: String,
+    context: Option<&ThreadContext>,
+) -> String {
+    let Some(context) = context else {
+        return prompt;
+    };
+    let block = tf(
+        locale,
+        "prompts.thread_context",
+        &[
+            ("owner", owner.as_str_for(locale)),
+            ("environment", context.environment_id()),
+            ("thread", context.thread_id()),
+        ],
+    );
+    format!("{prompt}\n\n{block}")
+}
+
 fn project_table(locale: Locale, owner: &OwnerName, projects: &[ProjectRef]) -> String {
     // One line per project, whatever its name contains.
     let name = |p: &ProjectRef| p.name.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -169,6 +193,18 @@ mod tests {
 
     fn alex() -> OwnerName {
         OwnerName::parse("Alex").unwrap()
+    }
+
+    #[test]
+    fn a_call_from_a_thread_names_it_in_every_language_and_others_stay_unchanged() {
+        let context = ThreadContext::new("env-1".into(), "thread-1".into()).unwrap();
+        for locale in Locale::ALL {
+            let with = |context| with_thread_context(locale, &alex(), "Rules.".into(), context);
+            let prompt = with(Some(&context));
+            assert!(prompt.starts_with("Rules.\n\n"));
+            assert!(prompt.contains("env-1") && prompt.contains("thread-1"));
+            assert_eq!(with(None), "Rules.");
+        }
     }
 
     fn project(id: &str, name: &str, updated_at: &str) -> ProjectRef {

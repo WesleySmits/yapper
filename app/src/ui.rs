@@ -5,6 +5,7 @@
 
 use gpui_kit::{prelude::FluentBuilder as _, *};
 
+use crate::control::Control;
 use crate::engine::{CallPhase, Command, EngineHandle, Snapshot, StatusKind};
 use crate::menubar::{MenuBar, Request};
 use t3voice_core::{Locale, Speaker, active_locale, t, tf};
@@ -43,9 +44,11 @@ pub struct Startup {
     pub bench: bool,
     /// Walk through the menu bar item and the shortcuts, then quit.
     pub menubar_check: bool,
+    /// Start in the menu bar without a window. The menu or the Dock opens it.
+    pub background: bool,
 }
 
-pub fn run(engine: EngineHandle, startup: Startup) {
+pub fn run(engine: EngineHandle, control: Option<Control>, startup: Startup) {
     let (requests, mut requested) = tokio::sync::mpsc::unbounded_channel();
     let app = platform::application();
     // A click on the Dock icon while there is no visible window.
@@ -73,21 +76,28 @@ pub fn run(engine: EngineHandle, startup: Startup) {
         cx.on_app_quit({
             let engine = engine.clone();
             move |_| {
+                if let Some(control) = &control {
+                    control.close();
+                }
                 engine.shutdown(QUIT_WAIT);
                 async {}
             }
         })
         .detach();
-        cx.activate(true);
-
         let (first_frame, drawn) = tokio::sync::watch::channel(false);
-        open_window(engine.clone(), cx, |window| {
-            // Runs at the start of the first platform frame, just before GPUI
-            // presents it. The receiving tasks continue once it was submitted.
-            window.on_next_frame(move |_, _| {
-                let _ = first_frame.send(true);
+        if startup.background {
+            // Nothing to draw, so nothing to wait for.
+            let _ = first_frame.send(true);
+        } else {
+            cx.activate(true);
+            open_window(engine.clone(), cx, |window| {
+                // Runs at the start of the first platform frame, just before GPUI
+                // presents it. The receiving tasks continue once it was submitted.
+                window.on_next_frame(move |_, _| {
+                    let _ = first_frame.send(true);
+                });
             });
-        });
+        }
         if !startup.bench {
             let engine = engine.clone();
             let mut index_drawn = drawn.clone();
@@ -267,7 +277,7 @@ impl VoiceWindow {
                     .cursor_pointer()
                     .hover(move |style| style.bg(rgb(hover)))
                     .active(|style| style.opacity(0.8))
-                    .on_click(move |_, _, _| engine.send(command)),
+                    .on_click(move |_, _, _| engine.send(command.clone())),
                 None => button.opacity(0.5),
             })
     }

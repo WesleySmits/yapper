@@ -1,4 +1,5 @@
 mod cli;
+mod control;
 mod core_shadow;
 mod engine;
 mod idle;
@@ -31,12 +32,16 @@ fn main() {
     if !trace {
         macos::log_to_file_unless_terminal();
     }
+    let engine = engine::EngineHandle::spawn();
+    let control = control::from_env(&engine);
     ui::run(
-        engine::EngineHandle::spawn(),
+        engine,
+        control,
         ui::Startup {
             trace,
             bench,
             menubar_check,
+            background: args.iter().any(|arg| arg == "--background"),
         },
     );
 }

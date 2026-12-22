@@ -5,7 +5,7 @@
 use crate::engine::{Command, EngineHandle};
 use std::ffi::c_void;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Shortcut {
     pub command: Command,
     /// Position on an ANSI keyboard, so the active layout does not matter.
@@ -178,7 +178,7 @@ extern "C" fn on_hot_key(_: Ref, event: Ref, engine: *mut c_void) -> OsStatus {
     match ALL.get(id.id as usize) {
         Some(shortcut) if status == NO_ERR && id.signature == SIGNATURE => {
             // SAFETY: `register` leaked this handle.
-            unsafe { &*engine.cast::<EngineHandle>() }.send(shortcut.command);
+            unsafe { &*engine.cast::<EngineHandle>() }.send(shortcut.command.clone());
             NO_ERR
         }
         _ => EVENT_NOT_HANDLED,
