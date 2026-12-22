@@ -92,6 +92,7 @@ struct CardInput {
 impl ThreadInput {
     fn into_indexed(self) -> IndexedThread {
         let mut thread = IndexedThread {
+            pinned: None,
             thread_id: self.thread_id,
             project_id: self.project_id,
             project_name: self.project_name,

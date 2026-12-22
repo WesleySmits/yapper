@@ -2,6 +2,7 @@ mod cli;
 mod control;
 mod core_shadow;
 mod engine;
+mod history;
 mod idle;
 mod index_sync;
 mod macos;

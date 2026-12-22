@@ -255,6 +255,8 @@ pub struct PullRequestStatus {
 /// One open (unsettled, unsnoozed) thread stored in the local cache.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct IndexedThread {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pinned: Option<bool>,
     pub thread_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub project_id: Option<String>,
@@ -474,6 +476,16 @@ pub struct PriorityDigest {
 }
 
 impl ThreadIndex {
+    fn with_pin_count(&self, status: String) -> String {
+        let count = self.threads.iter().try_fold(0usize, |n, thread| {
+            thread.pinned.map(|pinned| n + usize::from(pinned))
+        });
+        match count {
+            Some(n) => format!("{status}; pinnedOpenLocal={n}"),
+            None => status,
+        }
+    }
+
     /// Returns references to all indexed threads in deterministic priority order.
     pub fn sorted(&self, focus_projects: &[String]) -> Vec<&IndexedThread> {
         let mut refs: Vec<&IndexedThread> = self.threads.iter().collect();
@@ -840,6 +852,7 @@ impl ThreadIndex {
             (false, true) => tf(locale, "briefing.status_unverified", &[("age", &age_label)]),
             (false, false) => age_label,
         };
+        let status_note = self.with_pin_count(status_note);
         let urgent_prefix = if urgent > 0 {
             let count = urgent.to_string();
             tf(locale, "briefing.urgent_prefix", &[("count", &count)])
@@ -1176,6 +1189,7 @@ impl ThreadIndex {
             (false, None) => tf(locale, "triage.freshness_fresh", &[("age", &age_label)]),
         };
 
+        let freshness = self.with_pin_count(freshness);
         let project_filter = filter
             .project_id
             .as_deref()
@@ -2750,6 +2764,7 @@ fn now_epoch_secs() -> u64 {
 /// One open thread entry returned by `t3_thread_list`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ListedThread {
+    pub pinned: Option<bool>,
     pub thread_id: String,
     pub project_id: Option<String>,
     pub title: String,
@@ -2902,6 +2917,7 @@ pub async fn sync_open_threads(
             stats.unchanged += 1;
             let pull_requests = merge_pr_list(item.pull_requests, Some(&prev.pull_requests));
             threads.push(IndexedThread {
+                pinned: item.pinned,
                 thread_id: item.thread_id,
                 project_id: item.project_id,
                 project_name,
@@ -2969,6 +2985,7 @@ pub async fn sync_open_threads(
                     None
                 };
                 let mut thread = IndexedThread {
+                    pinned: item.pinned,
                     thread_id: item.thread_id,
                     project_id: item.project_id,
                     project_name,
@@ -3022,6 +3039,7 @@ pub async fn sync_open_threads(
                     (None, None, None, None, None)
                 };
                 threads.push(IndexedThread {
+                    pinned: item.pinned,
                     thread_id: item.thread_id,
                     project_id: item.project_id,
                     project_name,
@@ -3305,8 +3323,39 @@ mod tests {
     use std::sync::atomic::AtomicUsize;
     use std::time::Duration;
 
+    #[test]
+    fn pins_require_complete_metadata_and_count_only_pinned_threads() {
+        let mut index = ThreadIndex::default();
+        index.threads.push(sample_thread("a", "1"));
+        index.threads.push(sample_thread("b", "1"));
+        index.threads[0].pinned = Some(true);
+        assert_eq!(index.with_pin_count("fresh".into()), "fresh");
+        index.threads[1].pinned = Some(false);
+        index.synced_at_epoch_secs = Some(100);
+        assert!(
+            index
+                .format_live_briefing_at(&[], None, 1500, 101)
+                .contains("pinnedOpenLocal=1")
+        );
+        assert!(
+            index
+                .format_triage_at(&TriageFilter::default(), &[], 101)
+                .contains("pinnedOpenLocal=1")
+        );
+        assert_eq!(
+            index.with_pin_count("fresh".into()),
+            "fresh; pinnedOpenLocal=1"
+        );
+        index.threads[0].pinned = Some(false);
+        assert_eq!(
+            index.with_pin_count("fresh".into()),
+            "fresh; pinnedOpenLocal=0"
+        );
+    }
+
     fn sample_thread(id: &str, updated_at: &str) -> IndexedThread {
         IndexedThread {
+            pinned: None,
             thread_id: id.into(),
             project_id: Some("proj-other".into()),
             project_name: Some("Other".into()),
@@ -4567,6 +4616,7 @@ mod tests {
 
     fn listed(id: &str, updated_at: &str) -> ListedThread {
         ListedThread {
+            pinned: None,
             thread_id: id.into(),
             project_id: Some("p1".into()),
             title: format!("Title {id}"),
@@ -4615,7 +4665,10 @@ mod tests {
 
         let source = Arc::new(FakeSource::new(
             vec![
-                listed("keep", "2026-12-17T10:00:00Z"),
+                ListedThread {
+                    pinned: Some(true),
+                    ..listed("keep", "2026-12-17T10:00:00Z")
+                },
                 listed("changed", "2026-12-17T12:00:00Z"),
                 listed("brand-new", "2026-12-17T13:00:00Z"),
             ],
@@ -4660,6 +4713,7 @@ mod tests {
         assert!(next.threads.iter().all(|t| t.thread_id != "settled"));
 
         let kept = next.threads.iter().find(|t| t.thread_id == "keep").unwrap();
+        assert_eq!(kept.pinned, Some(true));
         assert_eq!(kept.last_message_snippet.as_deref(), Some("Cached snippet"));
         assert!(kept.has_fresh_card());
 

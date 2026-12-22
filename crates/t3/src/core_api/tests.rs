@@ -598,6 +598,7 @@ async fn shadow_end_to_end_reports_equal_and_differing() {
 fn voice_ranking_uses_voice_order_and_core_codes() {
     use crate::index::IndexedThread;
     let thread = |id: &str, status: &str, waiting: bool| IndexedThread {
+        pinned: None,
         thread_id: id.into(),
         project_id: None,
         project_name: None,
@@ -706,6 +707,7 @@ async fn digest_request_sends_accept_language_without_mutating_v1_body() {
 
     let c = client(base);
     let make_thread = |id: &str| crate::index::IndexedThread {
+        pinned: None,
         thread_id: id.into(),
         project_id: None,
         project_name: None,

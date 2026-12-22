@@ -117,7 +117,11 @@ pub enum CallEvent {
     /// GPT-Live delegated work to the Responses backend.
     Delegated { delegation_id: String },
     /// A function call was handed to the host.
-    ToolStarted { name: String },
+    ToolStarted {
+        name: String,
+        thread_id: Option<String>,
+        environment_id: Option<String>,
+    },
     /// The output of a function call was sent to the session.
     ToolFinished { name: String },
     /// Tokens of one completed backend response.

@@ -504,6 +504,7 @@ mod tests {
 
     fn thread(id: &str, project: Option<&str>) -> IndexedThread {
         IndexedThread {
+            pinned: None,
             thread_id: id.into(),
             project_id: None,
             project_name: project.map(str::to_owned),

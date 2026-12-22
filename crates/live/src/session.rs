@@ -869,7 +869,20 @@ impl Session {
             self.idle_cancelled("tool");
         }
         let (name, call_id) = (call.name.clone(), call.call_id.clone());
-        self.emit(CallEvent::ToolStarted { name: name.clone() });
+        let args = serde_json::from_str::<serde_json::Value>(&call.arguments).ok();
+        let id = |key: &str| {
+            let value = args.as_ref()?.get(key)?.as_str()?;
+            (value.len() <= 128
+                && value
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"._:-".contains(&b)))
+            .then(|| value.to_owned())
+        };
+        self.emit(CallEvent::ToolStarted {
+            name: name.clone(),
+            thread_id: id("threadId"),
+            environment_id: id("environmentId"),
+        });
         let host = self.host.clone();
         let commands = self.channels.command_tx.clone();
         let sink = Arc::new(LiveSink(commands.clone()));
