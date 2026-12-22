@@ -36,6 +36,9 @@ pub struct Control {
 
 impl Control {
     pub fn close(&self) {
+        let Ok(_lock) = session_lock(&self.file) else {
+            return;
+        };
         // Another Yapper may have published its own session here since.
         if std::fs::read_to_string(&self.file).is_ok_and(|text| text == self.session) {
             let _ = std::fs::remove_file(&self.file);
@@ -72,11 +75,25 @@ fn start(engine: EngineHandle, file: PathBuf) -> io::Result<Control> {
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()?;
-    std::thread::Builder::new()
+    let control = Control { file, session };
+    publish(&control.file, &control.session)?;
+    if let Err(error) = std::thread::Builder::new()
         .name("t3voice-control".into())
-        .spawn(move || runtime.block_on(serve(listener, guard, engine)))?;
-    publish(&file, &session)?;
-    Ok(Control { file, session })
+        .spawn(move || runtime.block_on(serve(listener, guard, engine)))
+    {
+        control.close();
+        return Err(error);
+    }
+    Ok(control)
+}
+
+fn session_lock(file: &Path) -> io::Result<std::fs::File> {
+    let folder = std::fs::File::open(
+        file.parent()
+            .ok_or_else(|| io::Error::other("missing parent"))?,
+    )?;
+    folder.lock()?;
+    Ok(folder)
 }
 
 /// The token is as good as a paid call, so its folder must be closed to others.
@@ -98,6 +115,7 @@ fn check_folder(file: &Path) -> io::Result<()> {
 
 /// Appears complete or not at all, and is `0600` from creation.
 fn publish(file: &Path, session: &str) -> io::Result<()> {
+    let _lock = session_lock(file)?;
     let mut pending: OsString = file.as_os_str().to_owned();
     pending.push(format!(".{}", std::process::id()));
     let written = std::fs::OpenOptions::new()
@@ -282,8 +300,11 @@ async fn handle(
             if engine.snapshots().borrow().phase != CallPhase::Idle {
                 return Err(StatusCode::CONFLICT);
             }
-            engine.send(Command::StartCall(context));
-            Ok(settled(engine, |s| s.phase != CallPhase::Idle).await)
+            match tokio::time::timeout(SETTLE, engine.start_call(context)).await {
+                Ok(Some(true)) => Ok(settled(engine, |s| s.phase != CallPhase::Idle).await),
+                Ok(Some(false)) => Err(StatusCode::CONFLICT),
+                _ => Err(StatusCode::SERVICE_UNAVAILABLE),
+            }
         }
         (Method::POST, "/v1/call/mute") => {
             let muted = body::<MuteBody>(request).await?.muted;
@@ -397,7 +418,7 @@ mod tests {
 
     fn fake_engine() -> (
         EngineHandle,
-        mpsc::UnboundedReceiver<Command>,
+        mpsc::UnboundedReceiver<crate::engine::Request>,
         watch::Sender<Snapshot>,
     ) {
         let (commands, received) = mpsc::unbounded_channel();
@@ -483,19 +504,27 @@ mod tests {
         let expected = ThreadContext::new("env-1".into(), "thread-1".into());
         assert!(expected.is_some());
         let engine = tokio::spawn(async move {
-            assert_eq!(
-                received.recv().await,
-                Some(Command::StartCall(expected.clone()))
-            );
+            use crate::engine::Request;
+            let Some(Request::Start(context, reply)) = received.recv().await else {
+                panic!()
+            };
+            assert_eq!(context, expected);
+            reply.send(true).unwrap();
             shown.send_modify(|s| {
                 s.thread = expected;
                 s.phase = CallPhase::Active;
                 s.seconds = 65;
                 s.user_caption = "private words".into();
             });
-            assert_eq!(received.recv().await, Some(Command::SetMuted(true)));
+            assert!(matches!(
+                received.recv().await,
+                Some(Request::Command(Command::SetMuted(true)))
+            ));
             shown.send_modify(|s| s.muted = true);
-            assert_eq!(received.recv().await, Some(Command::EndCall));
+            assert!(matches!(
+                received.recv().await,
+                Some(Request::Command(Command::EndCall))
+            ));
             shown.send_modify(|s| s.phase = CallPhase::Ending);
             (received, shown)
         });
@@ -519,6 +548,54 @@ mod tests {
         let state = api.state(api.post("/v1/call/end", "{}")).await;
         assert_eq!(state["phase"], "ending");
         engine.await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn concurrent_starts_get_separate_engine_decisions() {
+        let folder = Folder::new("race", 0o700);
+        let (engine, mut received, shown) = fake_engine();
+        let _control = start(engine, folder.file()).unwrap();
+        let api = Api::open(&folder.file());
+        let decide = async {
+            let first = received.recv().await.unwrap();
+            let second = received.recv().await.unwrap();
+            assert_eq!(
+                first.admit(CallPhase::Idle),
+                Some((Command::ToggleCall, None))
+            );
+            shown.send_modify(|s| s.phase = CallPhase::Connecting);
+            assert!(second.admit(CallPhase::Connecting).is_none());
+        };
+        let (a, b, ()) = tokio::join!(
+            status(api.post("/v1/call/start", "{}")),
+            status(api.post("/v1/call/start", "{}")),
+            async { tokio::time::timeout(READ_LIMIT, decide).await.unwrap() }
+        );
+        assert!(matches!((a, b), (200, 409) | (409, 200)));
+    }
+
+    #[test]
+    fn failed_publication_releases_the_engine() {
+        let folder = Folder::new("publish", 0o700);
+        std::fs::create_dir(folder.file()).unwrap();
+        let (engine, mut received, _shown) = fake_engine();
+        assert!(start(engine, folder.file()).is_err());
+        assert!(matches!(
+            received.try_recv(),
+            Err(mpsc::error::TryRecvError::Disconnected)
+        ));
+    }
+
+    #[test]
+    fn closing_an_old_session_preserves_its_replacement() {
+        let folder = Folder::new("replace", 0o700);
+        let old = Control {
+            file: folder.file(),
+            session: "old".into(),
+        };
+        publish(&old.file, "new").unwrap();
+        old.close();
+        assert_eq!(std::fs::read_to_string(old.file).unwrap(), "new");
     }
 
     #[tokio::test]

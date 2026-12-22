@@ -156,8 +156,6 @@ impl ThreadContext {
 pub enum Command {
     /// Start a call when idle, end it when connecting or active.
     ToggleCall,
-    /// Start a call when idle. Never ends one, unlike [`Command::ToggleCall`].
-    StartCall(Option<ThreadContext>),
     /// End a connecting or active call. Never starts one.
     EndCall,
     /// Microphone off (`true`) or on, for the running call only.
@@ -173,9 +171,27 @@ pub enum Command {
     RefreshIndex,
 }
 
+pub(crate) enum Request {
+    Command(Command),
+    Start(Option<ThreadContext>, tokio::sync::oneshot::Sender<bool>),
+}
+
+impl Request {
+    pub(crate) fn admit(self, phase: CallPhase) -> Option<(Command, Option<ThreadContext>)> {
+        match self {
+            Self::Command(command) => Some((command, None)),
+            Self::Start(context, reply) => {
+                let idle = phase == CallPhase::Idle;
+                reply.send(idle).ok()?;
+                idle.then_some((Command::ToggleCall, context))
+            }
+        }
+    }
+}
+
 #[derive(Clone)]
 pub struct EngineHandle {
-    commands: mpsc::UnboundedSender<Command>,
+    commands: mpsc::UnboundedSender<Request>,
     snapshots: watch::Receiver<Snapshot>,
 }
 
@@ -214,7 +230,7 @@ impl EngineHandle {
     /// A handle without an engine, for tests of what sits on top of it.
     #[cfg(test)]
     pub fn fake(
-        commands: mpsc::UnboundedSender<Command>,
+        commands: mpsc::UnboundedSender<Request>,
         snapshots: watch::Receiver<Snapshot>,
     ) -> Self {
         Self {
@@ -224,7 +240,13 @@ impl EngineHandle {
     }
 
     pub fn send(&self, command: Command) {
-        let _ = self.commands.send(command);
+        let _ = self.commands.send(Request::Command(command));
+    }
+
+    pub async fn start_call(&self, context: Option<ThreadContext>) -> Option<bool> {
+        let (reply, result) = tokio::sync::oneshot::channel();
+        self.commands.send(Request::Start(context, reply)).ok()?;
+        result.await.ok()
     }
 
     /// Ends a running call and waits up to `wait` for it to close, so quitting
@@ -656,7 +678,7 @@ struct BackendTokens {
     cached: u64,
 }
 
-async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::Sender<Snapshot>) {
+async fn run(mut commands: mpsc::UnboundedReceiver<Request>, snapshots: watch::Sender<Snapshot>) {
     let settings = Settings::from_env();
     let locale = settings.locale;
     snapshots.send_modify(|s| {
@@ -846,12 +868,9 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
             command = commands.recv() => {
                 let Some(command) = command else { break };
                 let phase = snapshots.borrow().phase;
+                let Some((command, context)) = command.admit(phase) else { continue };
                 match (command, phase) {
-                    (command @ (Command::ToggleCall | Command::StartCall(_)), CallPhase::Idle) => {
-                        let context = match command {
-                            Command::StartCall(context) => context,
-                            _ => None,
-                        };
+                    (Command::ToggleCall, CallPhase::Idle) => {
                         last_error = None;
                         sync_call_active(&call_active, &call_started, CallPhase::Connecting);
                         snapshots.send_modify(|s| {
@@ -1053,7 +1072,6 @@ async fn run(mut commands: mpsc::UnboundedReceiver<Command>, snapshots: watch::S
                         }
                     }
                     (Command::ToggleCall, CallPhase::Ending)
-                    | (Command::StartCall(_), _)
                     | (Command::EndCall, CallPhase::Idle | CallPhase::Ending) => {}
                     (
                         command @ (Command::ToggleMute | Command::SetMuted(_)),
